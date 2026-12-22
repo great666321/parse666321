@@ -20,7 +20,7 @@ const p=await(await fetch('https://api.bilibili.com/x/player/playurl?bvid='+bv+'
 const durl=p.data&&p.data.durl&&p.data.durl[0]&&p.data.durl[0].url;
 if(!durl)throw Error('未获取到B站直链');
 return J({ok:true,platform,title:v.data.title,cover:v.data.pic,video:durl});}
-const page=await txt(url);
+const ksId=platform==='快手'?(url.match(/short-video\/([0-9A-Za-z]+)/)||[])[1]:null;const page=await txt(ksId?'https://m.gifshow.com/fw/photo/'+ksId:url);
 let video=meta(page.text,'og:video')||findVideo(page.text);
 let title=meta(page.text,'og:title')||((page.text.match(/<title[^>]*>([^<]+)/)||[])[1]||'解析成功');
 let cover=meta(page.text,'og:image');
