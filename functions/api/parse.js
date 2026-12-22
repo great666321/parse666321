@@ -3,7 +3,7 @@ const J=(o,s=200)=>new Response(JSON.stringify(o),{status:s,headers:{'content-ty
 const clean=s=>s?s.split('\\u002F').join('/').split('\\/').join('/').replace(/&amp;/g,'&'):s;
 async function txt(u,h={}){const r=await fetch(u,{redirect:'follow',headers:{'user-agent':UA,...h}});return{url:r.url,text:await r.text()}}
 function meta(t,p){const i=t.indexOf(p);if(i<0)return '';const s=t.slice(Math.max(0,i-200),i+600);const m=s.match(/content=\x22([^\x22]+)\x22/)||s.match(/content=\x27([^\x27]+)\x27/);return m?clean(m[1]):''}
-function findVideo(t){const m=t.match(/https?:[^\s\x22\x27<>]+?\.(?:mp4|m3u8)(?:\?[^\s\x22\x27<>]*)?/i);return m?clean(m[0]):''}
+function findVideo(t){const i=t.indexOf('mainMvUrls');if(i>=0){const k=t.slice(i,i+3000).match(/https?:[^\s\x22\x27<>\]+/);if(k)return clean(k[0])}const m=t.match(/https?:[^\s\x22\x27<>]+?\.(?:mp4|m3u8)(?:\?[^\s\x22\x27<>]*)?/i);return m?clean(m[0]):''}
 export async function onRequestGet({request}){try{
 const raw=new URL(request.url).searchParams.get('url')||'';
 const um=raw.match(/https?:\/\/[^\s]+/);if(!um)return J({ok:false,error:'请粘贴有效链接'},400);
